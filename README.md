@@ -2,6 +2,11 @@
 
 Plataforma web funcional para registrar, consultar y priorizar reportes de infraestructura pública y comunitaria en Colombia.
 
+## Entrega final
+
+- [Documento de la Actividad 6](docs/actividad-6.pdf)
+- [Aplicación en Vercel](https://infra-monitor-colombia.vercel.app)
+
 ## Tecnologías
 
 - Next.js
@@ -19,12 +24,16 @@ Plataforma web funcional para registrar, consultar y priorizar reportes de infra
 ## Instalación local
 
 ```bash
-npm install
-cp .env.local
+npm ci
+```
+
+Crear un archivo `.env.local` en la raíz del proyecto y configurar las variables de entorno indicadas abajo. Luego iniciar la aplicación.
+
+```bash
 npm run dev
 ```
 
-Luego abre:
+La aplicación queda disponible en la dirección local.
 
 ```txt
 http://localhost:3000

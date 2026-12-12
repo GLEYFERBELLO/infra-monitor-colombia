@@ -11,6 +11,7 @@ import {
   RISK_LEVELS,
   validateStatusChange,
 } from "@/lib/permissions";
+import { ReportStatusEntry } from "@/lib/report-workflow";
 import { ReportStatus, RiskLevel } from "@/types";
 
 void User;
@@ -137,14 +138,7 @@ export async function PATCH(req: NextRequest, { params }: Params) {
       }
 
       report.set("status", nextStatus);
-      report.statusHistory.push({
-        status: nextStatus,
-        note,
-        changedBy: auth.id,
-        changedByName: auth.name,
-        changedByRole: auth.role,
-        at: new Date(),
-      });
+      report.statusHistory.push(new ReportStatusEntry(nextStatus, note, auth).toRecord());
     }
 
     await report.save();

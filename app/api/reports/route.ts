@@ -5,6 +5,7 @@ import User from "@/models/User";
 import { fail, ok } from "@/lib/api-response";
 import { getAuthUser } from "@/lib/guard";
 import { INITIAL_STATUS, RISK_LEVELS } from "@/lib/permissions";
+import { ReportStatusEntry } from "@/lib/report-workflow";
 import { RiskLevel } from "@/types";
 
 void User;
@@ -135,16 +136,7 @@ export async function POST(req: NextRequest) {
       riskLevelProposed: riskLevel,
       riskValidated: false,
       status: INITIAL_STATUS,
-      statusHistory: [
-        {
-          status: INITIAL_STATUS,
-          note: `Reporte registrado con nivel de riesgo propuesto "${riskLevel}".`,
-          changedBy: auth.id,
-          changedByName: auth.name,
-          changedByRole: auth.role,
-          at: new Date(),
-        },
-      ],
+      statusHistory: [ReportStatusEntry.forRegistration(riskLevel, auth).toRecord()],
       imageData,
       createdBy: auth.id,
     });
