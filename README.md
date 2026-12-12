@@ -2,9 +2,11 @@
 
 Plataforma web funcional para registrar, consultar y priorizar reportes de infraestructura pública y comunitaria en Colombia.
 
-## Entrega final
+## Documentación del proyecto
 
-- [Documento de la Actividad 6](docs/actividad-6.pdf)
+- [Actividad 2 - Formulación del proyecto](docs/actividad-2.pdf)
+- [Actividad 4 - Diseño del prototipo](docs/actividad-4.pdf)
+- [Actividad 6 - Entrega final del proyecto](docs/actividad-6.pdf)
 - [Aplicación en Vercel](https://infra-monitor-colombia.vercel.app)
 
 ## Tecnologías
